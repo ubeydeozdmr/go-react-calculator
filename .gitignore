@@ -1,0 +1,5 @@
+.DS_Store
+backend/coverage.out
+backend/coverage.html
+backend/calculator
+frontend/coverage/
