@@ -1,0 +1,30 @@
+:root {
+  --color-background: #e4edea;
+  --color-surface: #ffffff;
+  --color-display: #172a36;
+  --color-muted: #bbbbbb;
+  --color-error: #ffb598;
+
+  --color-number: #f1f4f6;
+  --color-utility: #e3e9ee;
+  --color-operator: #cbf1e4;
+  --color-primary: #006859;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-display);
+}
+
+button {
+  font-family: inherit;
+}

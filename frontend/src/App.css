@@ -1,0 +1,133 @@
+.container {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 16px;
+  font-family: 'Inter', sans-serif;
+}
+
+.calculator {
+  min-width: 0;
+  background-color: var(--color-surface);
+  box-shadow: 0 8px 0 var(--color-operator);
+  width: min(100%, 380px);
+  padding: 20px;
+  border-radius: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.title {
+  font-size: 1.5rem;
+}
+
+.display {
+  background-color: var(--color-display);
+  color: var(--color-surface);
+  height: 112px;
+  border-radius: 18px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: end;
+  overflow: hidden;
+}
+
+.operation {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow-x: auto;
+  flex-shrink: 0;
+  color: var(--color-muted);
+  letter-spacing: 1.2px;
+}
+
+.result {
+  font-size: 3rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+
+.result--long {
+  font-size: 2rem;
+}
+
+.result--extra-long {
+  font-size: 1.4rem;
+}
+
+.error {
+  color: var(--color-error);
+  font-size: clamp(1rem, 5vw, 1.5rem);
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.key {
+  background-color: transparent;
+  border: none;
+  border-radius: 14px;
+  height: 60px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    filter 150ms ease,
+    transform 100ms ease;
+}
+
+@media (hover: hover) {
+  .key:hover {
+    filter: brightness(0.95);
+  }
+}
+
+.key:active {
+  transform: scale(0.96);
+}
+
+.key:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.key--expanded {
+  grid-column: span 2;
+}
+
+.key--number {
+  background-color: var(--color-number);
+}
+
+.key--utility {
+  background-color: var(--color-utility);
+}
+
+.key--operator {
+  background-color: var(--color-operator);
+  color: var(--color-primary);
+}
+
+.key--equals {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.key:disabled {
+  opacity: 0.55;
+  cursor: default;
+  transform: none;
+}
